@@ -3,9 +3,19 @@ const toggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.main-nav');
 
 if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    toggle.textContent = open ? '✕' : '☰';
+  };
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  // Si chiude toccando fuori o premendo Esc
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
 }
 
@@ -62,4 +72,60 @@ if ('IntersectionObserver' in window) {
   revealables.forEach((el) => io.observe(el));
 } else {
   revealables.forEach((el) => el.classList.add('in-view'));
+}
+
+// Galleria: le foto si ingrandiscono in una finestra (<dialog> nativo).
+// Senza JS o senza <dialog> il link apre semplicemente la foto.
+const zoomLinks = Array.from(document.querySelectorAll('.gallery a.zoom'));
+if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('aria-label', 'Fotografia ingrandita');
+  box.innerHTML =
+    '<button type="button" class="lb-close" aria-label="Chiudi">×</button>' +
+    '<button type="button" class="lb-prev" aria-label="Foto precedente">‹</button>' +
+    '<figure><img alt=""><figcaption><span class="lb-text"></span><span class="lb-count"></span></figcaption></figure>' +
+    '<button type="button" class="lb-next" aria-label="Foto successiva">›</button>';
+  document.body.appendChild(box);
+
+  const big = box.querySelector('img');
+  const text = box.querySelector('.lb-text');
+  const count = box.querySelector('.lb-count');
+  let current = 0;
+
+  const show = (i) => {
+    current = (i + zoomLinks.length) % zoomLinks.length;
+    const link = zoomLinks[current];
+    const caption = link.closest('figure').querySelector('figcaption');
+    const label = caption ? caption.textContent : '';
+    big.src = link.href;
+    big.alt = label;
+    text.textContent = label;
+    count.textContent = (current + 1) + ' / ' + zoomLinks.length;
+  };
+
+  zoomLinks.forEach((link, i) => {
+    link.addEventListener('click', (e) => { e.preventDefault(); show(i); box.showModal(); });
+  });
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  box.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+  // Clic sullo sfondo (non sulla foto né sui comandi) = chiudi
+  box.addEventListener('click', (e) => {
+    if (e.target === box || e.target.tagName === 'FIGURE') box.close();
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // Scorrimento col dito
+  let startX = null;
+  box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  box.addEventListener('close', () => zoomLinks[current].focus());
 }
