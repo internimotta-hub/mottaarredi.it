@@ -150,23 +150,6 @@ if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
   box.addEventListener('close', () => zoomLinks[current].focus());
 }
 
-// Mappe: Google viene caricato solo quando il visitatore lo chiede.
-// Senza JS il pulsante apre Google Maps in una nuova scheda.
-document.querySelectorAll('.map-wrap[data-map]').forEach((wrap) => {
-  const open = wrap.querySelector('.map-open');
-  if (!open) return;
-  open.addEventListener('click', (e) => {
-    e.preventDefault();
-    const frame = document.createElement('iframe');
-    frame.src = wrap.dataset.map;
-    frame.title = wrap.dataset.title || 'Mappa';
-    frame.loading = 'lazy';
-    frame.referrerPolicy = 'no-referrer-when-downgrade';
-    frame.allowFullscreen = true;
-    wrap.replaceChildren(frame);
-  });
-});
-
 // Contatto a un tocco su telefono: barra in basso con «Chiama» e «WhatsApp».
 // «Chiama» apre l'elenco degli show-room; senza <dialog> porta alla pagina contatti.
 // ATTENZIONE: se cambiano i numeri, aggiornarli anche qui (oltre che nelle pagine).
