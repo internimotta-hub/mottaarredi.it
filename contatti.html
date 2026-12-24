@@ -14,14 +14,11 @@
   <meta property="og:locale" content="it_IT">
   <link rel="icon" type="image/png" href="img/favicon-64.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-latin.woff2" crossorigin>
   <!-- FESTE 2026: veste natalizia attiva fino al 6 gennaio 2027 compreso (ora italiana), poi si spegne da sola -->
   <script>if(Date.now()<Date.UTC(2027,0,6,23,0,0))document.documentElement.classList.add('feste');</script>
-  <link rel="stylesheet" href="css/style.css?v=2c2c8882">
+  <link rel="stylesheet" href="css/style.css?v=93c16752">
   <link rel="stylesheet" href="css/feste.css?v=8fe0aef9">
   <script type="application/ld+json">
   [
@@ -112,7 +109,7 @@
         <span class="eyebrow">Contatti</span>
         <h1 class="band-title title-caps">Vieni in show-room o scrivici</h1>
         <p>Tre spazi espositivi tra Milano e Pavia, un unico modo di lavorare: ascolto, progetto e realizzazione su misura. Riceviamo anche su appuntamento, per una consulenza dedicata.</p>
-        <p class="mt-m"><a class="btn btn-primary" href="https://wa.me/393494525548" target="_blank" rel="noopener">Scrivici su WhatsApp — 349 452 5548</a></p>
+        <p class="mt-m"><a class="btn btn-primary" href="https://wa.me/393494525548?text=Buongiorno%2C%20vorrei%20prenotare%20una%20visita%20in%20show-room." target="_blank" rel="noopener">Scrivici su WhatsApp — 349 452 5548</a></p>
       </div>
 
       <div class="sedi-grid mb-l">
@@ -149,29 +146,38 @@
 
       <div class="grid-2 align-start">
         <div class="stack">
-          <div class="map-wrap">
-            <iframe
-              src="https://www.google.com/maps?q=Via+Federico+Faruffini+13,+20149+Milano&output=embed"
-              title="Mappa show-room Motta Arredi Milano"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
+          <div class="map-wrap" data-map="https://www.google.com/maps?q=Via+Federico+Faruffini+13,+20149+Milano&amp;output=embed" data-title="Mappa show-room Motta Arredi Milano">
+            <div class="map-card">
+              <span class="tag">Show-room</span>
+              <p class="map-place">Milano · Via Federico Faruffini, 13</p>
+              <div class="btn-row">
+                <a class="btn btn-outline map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Federico+Faruffini+13%2C+20149+Milano" target="_blank" rel="noopener">Mostra la mappa</a>
+                <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Federico+Faruffini+13%2C+20149+Milano" target="_blank" rel="noopener">Indicazioni</a>
+              </div>
+              <p class="map-note">La mappa è di Google: si carica solo se la apri.</p>
+            </div>
           </div>
-          <div class="map-wrap">
-            <iframe
-              src="https://www.google.com/maps?q=Via+Correggio+69,+Milano&output=embed"
-              title="Mappa show-room Motta Arredi Milano Via Correggio"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
+          <div class="map-wrap" data-map="https://www.google.com/maps?q=Via+Correggio+69,+Milano&amp;output=embed" data-title="Mappa show-room Motta Arredi Milano Via Correggio">
+            <div class="map-card">
+              <span class="tag">Show-room</span>
+              <p class="map-place">Milano · Via Correggio, 69</p>
+              <div class="btn-row">
+                <a class="btn btn-outline map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Correggio+69%2C+Milano" target="_blank" rel="noopener">Mostra la mappa</a>
+                <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Correggio+69%2C+Milano" target="_blank" rel="noopener">Indicazioni</a>
+              </div>
+              <p class="map-note">La mappa è di Google: si carica solo se la apri.</p>
+            </div>
           </div>
-          <div class="map-wrap">
-            <iframe
-              src="https://www.google.com/maps?q=Via+Damiano+Chiesa+32,+Pavia&output=embed"
-              title="Mappa show-room Motta Arredi Pavia"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
+          <div class="map-wrap" data-map="https://www.google.com/maps?q=Via+Damiano+Chiesa+32,+Pavia&amp;output=embed" data-title="Mappa show-room Motta Arredi Pavia">
+            <div class="map-card">
+              <span class="tag">Show-room</span>
+              <p class="map-place">Pavia · Via Damiano Chiesa, 32</p>
+              <div class="btn-row">
+                <a class="btn btn-outline map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Damiano+Chiesa+32%2C+Pavia" target="_blank" rel="noopener">Mostra la mappa</a>
+                <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Damiano+Chiesa+32%2C+Pavia" target="_blank" rel="noopener">Indicazioni</a>
+              </div>
+              <p class="map-note">La mappa è di Google: si carica solo se la apri.</p>
+            </div>
           </div>
         </div>
 
@@ -233,7 +239,7 @@
       <div>
         <h3>Contatti</h3>
         <ul>
-          <li><a href="https://wa.me/393494525548" target="_blank" rel="noopener">WhatsApp — 349 452 5548</a></li>
+          <li><a href="https://wa.me/393494525548?text=Buongiorno%2C%20vorrei%20prenotare%20una%20visita%20in%20show-room." target="_blank" rel="noopener">WhatsApp — 349 452 5548</a></li>
           <li><a href="mailto:internimotta@gmail.com">internimotta@gmail.com</a></li>
           <li><a href="mailto:arredimotta@gmail.com">arredimotta@gmail.com</a></li>
           <li><a href="https://www.instagram.com/motta_arredi/" target="_blank" rel="noopener">Instagram — @motta_arredi</a></li>
@@ -247,6 +253,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=b6727776"></script>
+<script src="js/main.js?v=e1858f7c"></script>
 </body>
 </html>

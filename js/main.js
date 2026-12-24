@@ -130,3 +130,58 @@ if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
   }, { passive: true });
   box.addEventListener('close', () => zoomLinks[current].focus());
 }
+
+// Mappe: Google viene caricato solo quando il visitatore lo chiede.
+// Senza JS il pulsante apre Google Maps in una nuova scheda.
+document.querySelectorAll('.map-wrap[data-map]').forEach((wrap) => {
+  const open = wrap.querySelector('.map-open');
+  if (!open) return;
+  open.addEventListener('click', (e) => {
+    e.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = wrap.dataset.map;
+    frame.title = wrap.dataset.title || 'Mappa';
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer-when-downgrade';
+    frame.allowFullscreen = true;
+    wrap.replaceChildren(frame);
+  });
+});
+
+// Contatto a un tocco su telefono: barra in basso con «Chiama» e «WhatsApp».
+// «Chiama» apre l'elenco degli show-room; senza <dialog> porta alla pagina contatti.
+// ATTENZIONE: se cambiano i numeri, aggiornarli anche qui (oltre che nelle pagine).
+const WHATSAPP_URL = 'https://wa.me/393494525548?text=' + encodeURIComponent('Buongiorno, vorrei prenotare una visita in show-room.');
+const SHOWROOMS = [
+  ['Milano', 'Via Federico Faruffini, 13', '+390245942158', '02 459 421 58'],
+  ['Milano', 'Via Correggio, 69', '+393494525548', '349 452 5548'],
+  ['Pavia', 'Via Damiano Chiesa, 32', '+39038234313', '0382 343 13'],
+];
+
+const contactBar = document.createElement('div');
+contactBar.className = 'contact-bar';
+contactBar.innerHTML =
+  '<a class="cb-call" href="contatti.html">Chiama</a>' +
+  '<a class="cb-wa" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">WhatsApp</a>';
+document.body.appendChild(contactBar);
+document.body.classList.add('has-contact-bar');
+
+const toggleBar = () => contactBar.classList.toggle('visible', window.scrollY > 320);
+window.addEventListener('scroll', toggleBar, { passive: true });
+toggleBar();
+
+if (typeof HTMLDialogElement === 'function') {
+  const sheet = document.createElement('dialog');
+  sheet.className = 'call-sheet';
+  sheet.setAttribute('aria-label', 'Chiama lo show-room');
+  sheet.innerHTML =
+    '<p class="cs-title">Chiama lo show-room</p><ul>' +
+    SHOWROOMS.map((s) =>
+      '<li><a href="tel:' + s[2] + '"><span class="cs-city">' + s[0] + '</span>' +
+      '<span class="cs-addr">' + s[1] + '</span><span class="cs-num">' + s[3] + '</span></a></li>').join('') +
+    '</ul><button type="button" class="cs-close">Chiudi</button>';
+  document.body.appendChild(sheet);
+  contactBar.querySelector('.cb-call').addEventListener('click', (e) => { e.preventDefault(); sheet.showModal(); });
+  sheet.querySelector('.cs-close').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+}
