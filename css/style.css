@@ -679,6 +679,19 @@ blockquote {
 .form .privacy input { width: auto; margin-top: 0.2rem; }
 
 .form-note { font-size: 0.85rem; color: var(--muted); }
+.form-note:empty { display: none; }
+.form-note.is-error { color: var(--charcoal); border-left: 2px solid var(--accent); padding-left: 0.8rem; }
+.form-note a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Trappola anti-spam: fuori dallo schermo, mai visibile né raggiungibile da tastiera */
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.form button[disabled] { opacity: 0.6; cursor: progress; }
+
+.form-done { gap: 0.7rem; padding: 2.6rem 2rem; scroll-margin-top: 7rem; }
+.form-done:focus { outline: none; }
+.form-done .eyebrow { color: var(--muted); }
+.form-done-title { font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; line-height: 1.1; color: var(--charcoal); }
 
 /* ------------------------------------------------ Footer */
 

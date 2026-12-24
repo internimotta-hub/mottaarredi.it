@@ -18,7 +18,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-latin.woff2" crossorigin>
   <!-- FESTE 2026: veste natalizia attiva fino al 6 gennaio 2027 compreso (ora italiana), poi si spegne da sola -->
   <script>if(Date.now()<Date.UTC(2027,0,6,23,0,0))document.documentElement.classList.add('feste');</script>
-  <link rel="stylesheet" href="css/style.css?v=93c16752">
+  <link rel="stylesheet" href="css/style.css?v=7202d542">
   <link rel="stylesheet" href="css/feste.css?v=8fe0aef9">
   <script type="application/ld+json">
   [
@@ -183,10 +183,16 @@
 
         <div>
           <!-- MODULO CONTATTI
-               Per attivare l'invio diretto: creare un form gratuito su https://formspree.io
-               e sostituire FORM_ID nell'attributo action. Finché FORM_ID non è configurato,
-               il pulsante apre il programma di posta con il messaggio precompilato. -->
+               Invio tramite Formspree (piano gratuito). Per attivarlo: sostituire FORM_ID
+               nell'attributo action con l'identificativo del modulo creato su formspree.io.
+               Finché FORM_ID non è sostituito, il pulsante apre il programma di posta con il
+               messaggio precompilato. Con l'invio attivo, conferma ed errore compaiono in
+               pagina (js/main.js); senza JavaScript il modulo viene comunque spedito.
+               Il campo _gotcha è una trappola per i programmi che mandano spam: resta
+               nascosto e deve restare vuoto. -->
           <form class="form" id="contact-form" action="https://formspree.io/f/FORM_ID" method="POST">
+            <input type="hidden" name="_subject" value="Richiesta dal sito mottaarredi.it">
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label>Nome e cognome
               <input type="text" name="nome" required autocomplete="name">
             </label>
@@ -200,11 +206,11 @@
               <textarea name="messaggio" rows="5" required placeholder="Raccontaci il tuo progetto: ambiente, misure indicative, tempi..."></textarea>
             </label>
             <label class="privacy">
-              <input type="checkbox" required>
+              <input type="checkbox" name="consenso" value="sì" required>
               <span>Acconsento al trattamento dei dati personali per rispondere alla mia richiesta.</span>
             </label>
             <button class="btn btn-primary" type="submit">Invia la richiesta</button>
-            <p class="form-note" id="form-note"></p>
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -253,6 +259,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=e1858f7c"></script>
+<script src="js/main.js?v=616cf049"></script>
 </body>
 </html>
