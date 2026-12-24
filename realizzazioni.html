@@ -20,9 +20,18 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet"></noscript>
+  <!-- FESTE 2026: veste natalizia attiva fino al 6 gennaio 2027 compreso (ora italiana), poi si spegne da sola -->
+  <script>if(Date.now()<Date.UTC(2027,0,6,23,0,0))document.documentElement.classList.add('feste');</script>
   <link rel="stylesheet" href="css/style.css?v=5f2b468d">
+  <link rel="stylesheet" href="css/feste.css?v=8fe0aef9">
 </head>
 <body>
+
+<!-- FESTE 2026: fascia di auguri (visibile solo fino al 6 gennaio 2027) -->
+<div class="feste-bar" hidden>
+  <div class="feste-snow" aria-hidden="true"></div>
+  <p>Buone Feste <span>da tutti noi di Motta Arredi</span></p>
+</div>
 
 <header class="site-header">
   <div class="container">

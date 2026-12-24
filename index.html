@@ -20,7 +20,10 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet"></noscript>
+  <!-- FESTE 2026: veste natalizia attiva fino al 6 gennaio 2027 compreso (ora italiana), poi si spegne da sola -->
+  <script>if(Date.now()<Date.UTC(2027,0,6,23,0,0))document.documentElement.classList.add('feste');</script>
   <link rel="stylesheet" href="css/style.css?v=5f2b468d">
+  <link rel="stylesheet" href="css/feste.css?v=8fe0aef9">
   <script type="application/ld+json">
   [
     {
@@ -109,6 +112,18 @@
 </header>
 
 <main>
+
+  <!-- FESTE 2026: biglietto d'auguri (visibile solo fino al 6 gennaio 2027) -->
+  <section class="feste-card" aria-label="Auguri di buone feste" hidden>
+    <div class="feste-snow" aria-hidden="true"></div>
+    <div class="feste-frame">
+      <svg class="feste-star" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2v42M2 23h42M16.5 16.5l13 13M29.5 16.5l-13 13"/></svg>
+      <span class="feste-eyebrow">Motta Arredi</span>
+      <p class="feste-title">Buone Feste</p>
+      <p class="feste-text">Che le feste vi trovino a casa, tra le persone e le cose che amate. A tutti, un sereno 2027.</p>
+      <p class="feste-sign">Con gratitudine, <span>tutti noi di Motta Arredi</span></p>
+    </div>
+  </section>
 
   <section class="hero">
     <div class="container">
