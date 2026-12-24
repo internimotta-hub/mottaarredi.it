@@ -19,64 +19,49 @@ if (toggle && nav) {
   });
 }
 
-// Modulo contatti.
-// - Formspree configurato (action senza FORM_ID): invio in pagina, con conferma o errore.
-// - Non ancora configurato: si apre il programma di posta con il messaggio già compilato.
-// ATTENZIONE: numero WhatsApp ed email del messaggio di errore vanno tenuti allineati alle pagine.
+// Modulo contatti — nessun servizio esterno.
+// Il modulo compone il messaggio e lo apre in WhatsApp o nel programma di posta del
+// visitatore: l'invio parte dal suo dispositivo, il sito non spedisce e non conserva nulla.
+// ATTENZIONE: numero WhatsApp ed email sono anche nelle pagine: vanno tenuti allineati.
 const form = document.getElementById('contact-form');
 
 if (form) {
   const note = document.getElementById('form-note');
-  const button = form.querySelector('button[type="submit"]');
-  const buttonLabel = button ? button.textContent : '';
-  const say = (html, kind) => {
-    if (!note) return;
-    note.innerHTML = html;
-    note.className = 'form-note' + (kind ? ' ' + kind : '');
+  const viaWhatsApp = document.getElementById('send-whatsapp');
+  const viaEmail = document.getElementById('send-email');
+  const WHATSAPP = 'https://wa.me/393494525548';
+  const EMAIL = 'mailto:internimotta@gmail.com';
+
+  const compose = () => {
+    const data = new FormData(form);
+    const value = (k) => String(data.get(k) || '').trim();
+    const lines = ['Buongiorno, scrivo dal sito mottaarredi.it.', '', 'Nome: ' + value('nome')];
+    if (value('telefono')) lines.push('Telefono: ' + value('telefono'));
+    if (value('email')) lines.push('Email: ' + value('email'));
+    lines.push('', value('messaggio'));
+    return lines.join('\n');
   };
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-
-    if (form.action.includes('FORM_ID')) {
-      const subject = encodeURIComponent('Richiesta dal sito mottaarredi.it');
-      const body = encodeURIComponent(
-        'Nome: ' + (data.get('nome') || '') + '\n' +
-        'Email: ' + (data.get('email') || '') + '\n' +
-        'Telefono: ' + (data.get('telefono') || '') + '\n\n' +
-        (data.get('messaggio') || '')
-      );
-      window.location.href = 'mailto:internimotta@gmail.com?subject=' + subject + '&body=' + body;
-      say('Si aprirà il tuo programma di posta con il messaggio già compilato. In alternativa scrivici a internimotta@gmail.com.');
-      return;
+  const refresh = () => {
+    const text = encodeURIComponent(compose());
+    if (viaWhatsApp) viaWhatsApp.href = WHATSAPP + '?text=' + text;
+    if (viaEmail) {
+      viaEmail.href = EMAIL + '?subject=' + encodeURIComponent('Richiesta dal sito mottaarredi.it') +
+        '&body=' + text.replace(/%0A/g, '%0D%0A');
     }
+  };
 
-    if (button) { button.disabled = true; button.textContent = 'Invio in corso…'; }
-    say('');
+  // Il clic resta un normale clic su un link: prima si controllano i campi, poi si aggiorna il testo.
+  const send = (message) => (e) => {
+    if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+    refresh();
+    if (note) note.textContent = message;
+  };
 
-    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then((res) => {
-        if (!res.ok) throw new Error('Risposta ' + res.status);
-        const done = document.createElement('div');
-        done.className = 'form form-done';
-        done.setAttribute('role', 'status');
-        done.tabIndex = -1;
-        done.innerHTML =
-          '<span class="eyebrow">Richiesta inviata</span>' +
-          '<p class="form-done-title">Grazie</p>' +
-          '<p>Abbiamo ricevuto la tua richiesta: ti ricontatteremo noi.</p>';
-        form.replaceWith(done);
-        done.focus({ preventScroll: true });
-        done.scrollIntoView({ block: 'nearest' });
-      })
-      .catch(() => {
-        if (button) { button.disabled = false; button.textContent = buttonLabel; }
-        say('Non siamo riusciti a inviare la richiesta. Riprova tra poco, oppure scrivici su ' +
-          '<a href="https://wa.me/393494525548" target="_blank" rel="noopener">WhatsApp al 349 452 5548</a> o a ' +
-          '<a href="mailto:internimotta@gmail.com">internimotta@gmail.com</a>.', 'is-error');
-      });
-  });
+  form.addEventListener('input', refresh);
+  if (viaWhatsApp) viaWhatsApp.addEventListener('click', send('Si è aperto WhatsApp con il messaggio già scritto: per spedirlo premi invio.'));
+  if (viaEmail) viaEmail.addEventListener('click', send('Si è aperto il tuo programma di posta con il messaggio già scritto: per spedirlo premi invio.'));
+  if (note) note.textContent = 'Il messaggio si apre già scritto in WhatsApp o nel tuo programma di posta: lo invii tu, con un tocco.';
 }
 
 

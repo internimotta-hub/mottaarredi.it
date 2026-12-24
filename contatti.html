@@ -18,7 +18,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-latin.woff2" crossorigin>
   <!-- FESTE 2026: veste natalizia attiva fino al 6 gennaio 2027 compreso (ora italiana), poi si spegne da sola -->
   <script>if(Date.now()<Date.UTC(2027,0,6,23,0,0))document.documentElement.classList.add('feste');</script>
-  <link rel="stylesheet" href="css/style.css?v=7202d542">
+  <link rel="stylesheet" href="css/style.css?v=9c69f2aa">
   <link rel="stylesheet" href="css/feste.css?v=8fe0aef9">
   <script type="application/ld+json">
   [
@@ -182,34 +182,32 @@
         </div>
 
         <div>
-          <!-- MODULO CONTATTI
-               Invio tramite Formspree (piano gratuito). Per attivarlo: sostituire FORM_ID
-               nell'attributo action con l'identificativo del modulo creato su formspree.io.
-               Finché FORM_ID non è sostituito, il pulsante apre il programma di posta con il
-               messaggio precompilato. Con l'invio attivo, conferma ed errore compaiono in
-               pagina (js/main.js); senza JavaScript il modulo viene comunque spedito.
-               Il campo _gotcha è una trappola per i programmi che mandano spam: resta
-               nascosto e deve restare vuoto. -->
-          <form class="form" id="contact-form" action="https://formspree.io/f/FORM_ID" method="POST">
-            <input type="hidden" name="_subject" value="Richiesta dal sito mottaarredi.it">
-            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <!-- MODULO CONTATTI — nessun servizio esterno.
+               Il modulo non spedisce nulla da solo: compone il messaggio e lo apre in WhatsApp
+               o nel programma di posta del visitatore, che lo invia dal proprio dispositivo.
+               Il sito non riceve e non conserva nessun dato. Senza JavaScript i due pulsanti
+               aprono comunque WhatsApp e la posta, senza il testo già scritto. -->
+          <form class="form" id="contact-form" onsubmit="return false">
             <label>Nome e cognome
               <input type="text" name="nome" required autocomplete="name">
             </label>
-            <label>Email
-              <input type="email" name="email" required autocomplete="email">
-            </label>
             <label>Telefono (facoltativo)
               <input type="tel" name="telefono" autocomplete="tel">
+            </label>
+            <label>Email (facoltativa)
+              <input type="email" name="email" autocomplete="email">
             </label>
             <label>Messaggio
               <textarea name="messaggio" rows="5" required placeholder="Raccontaci il tuo progetto: ambiente, misure indicative, tempi..."></textarea>
             </label>
             <label class="privacy">
-              <input type="checkbox" name="consenso" value="sì" required>
+              <input type="checkbox" name="consenso" required>
               <span>Acconsento al trattamento dei dati personali per rispondere alla mia richiesta.</span>
             </label>
-            <button class="btn btn-primary" type="submit">Invia la richiesta</button>
+            <div class="form-actions">
+              <a class="btn btn-primary" id="send-whatsapp" href="https://wa.me/393494525548" target="_blank" rel="noopener">Invia su WhatsApp</a>
+              <a class="btn btn-outline" id="send-email" href="mailto:internimotta@gmail.com">Invia per email</a>
+            </div>
             <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -259,6 +257,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=616cf049"></script>
+<script src="js/main.js?v=08b9536d"></script>
 </body>
 </html>
