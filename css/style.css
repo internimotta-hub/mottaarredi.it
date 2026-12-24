@@ -41,7 +41,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* scroll-padding-top: chi arriva su un'ancora (es. ambienti.html#maison) non trova il titolo
+   nascosto sotto la testata, che resta fissa in alto. */
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 
 body {
   font-family: var(--font-sans);
@@ -161,15 +163,34 @@ h1, h2, h3 { font-weight: 600; color: var(--charcoal); }
 
 .nav-toggle {
   display: none;
+  position: relative;
   background: none;
   border: 1px solid var(--line);
-  padding: 0.45rem 0.6rem;
+  padding: 0;
   cursor: pointer;
   color: var(--charcoal);
-  font-size: 1rem;
-  min-width: 44px;
-  min-height: 44px;
+  flex: none;
+  width: 44px;
+  height: 44px;
 }
+
+/* Icona del menu disegnata con il CSS (tre righe, che diventano una X a menu aperto).
+   Prima era il simbolo «☰»: nel Safari del simulatore iPhone appariva come un riquadro con «?».
+   Disegnata così non dipende da nessun carattere. */
+.nav-icon, .nav-icon::before, .nav-icon::after {
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.nav-icon { top: 50%; left: 50%; margin: -1px 0 0 -9px; }
+.nav-icon::before, .nav-icon::after { content: ""; left: 0; }
+.nav-icon::before { top: -6px; }
+.nav-icon::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-icon { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-icon::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-icon::after { transform: translateY(-6px) rotate(-45deg); }
 
 /* ------------------------------------------------ Hero */
 
@@ -233,6 +254,7 @@ h1, h2, h3 { font-weight: 600; color: var(--charcoal); }
 
 .btn {
   display: inline-block;
+  text-align: center;
   padding: 0.9rem 1.9rem;
   font-weight: 600;
   font-size: 0.78rem;

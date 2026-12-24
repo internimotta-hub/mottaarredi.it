@@ -7,7 +7,6 @@ if (toggle && nav) {
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
-    toggle.textContent = open ? '✕' : '☰';
   };
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   // Si chiude toccando fuori o premendo Esc
