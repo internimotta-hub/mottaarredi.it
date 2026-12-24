@@ -58,7 +58,7 @@ if (header) {
 }
 
 // Reveal delicato allo scroll
-const revealables = document.querySelectorAll('.step, .card, .gallery figure, .sede, .materials img, .ig-strip a, .svc-list li');
+const revealables = document.querySelectorAll('.step, .card, .gallery figure, .sede, .materials img, .ig-strip a, .svc-list li, .percorso li, .duo figure, .ambiente-text');
 revealables.forEach((el, i) => {
   el.classList.add('reveal');
   el.style.transitionDelay = (i % 6) * 60 + 'ms';
@@ -76,7 +76,7 @@ if ('IntersectionObserver' in window) {
 
 // Galleria: le foto si ingrandiscono in una finestra (<dialog> nativo).
 // Senza JS o senza <dialog> il link apre semplicemente la foto.
-const zoomLinks = Array.from(document.querySelectorAll('.gallery a.zoom'));
+const zoomLinks = Array.from(document.querySelectorAll('a.zoom'));
 if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
   const box = document.createElement('dialog');
   box.className = 'lightbox';
@@ -97,7 +97,8 @@ if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
     current = (i + zoomLinks.length) % zoomLinks.length;
     const link = zoomLinks[current];
     const caption = link.closest('figure').querySelector('figcaption');
-    const label = caption ? caption.textContent : '';
+    const photo = link.querySelector('img');
+    const label = caption ? caption.textContent : (photo ? photo.alt : '');
     big.src = link.href;
     big.alt = label;
     text.textContent = label;

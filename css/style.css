@@ -251,6 +251,7 @@ h1, h2, h3 { font-weight: 600; color: var(--charcoal); }
 .section.alt .band-title { background: var(--paper); }
 
 .section-head { max-width: 680px; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+.section-head .eyebrow { display: block; }
 .section-head p { color: var(--muted); margin-top: 1rem; max-width: 58ch; }
 .section-head.center p { margin-inline: auto; }
 .section-head.center { margin-inline: auto; text-align: center; position: relative; }
@@ -703,6 +704,94 @@ html.js .reveal.in-view { opacity: 1; transform: none; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
+/* ------------------------------------------------ Ambienti: testo + coppia di foto */
+
+.ambiente {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.ambiente + .ambiente { margin-top: clamp(3.5rem, 9vw, 7rem); }
+.ambiente:nth-child(even) { grid-template-columns: 1.2fr 0.8fr; }
+.ambiente:nth-child(even) .ambiente-text { order: 2; }
+
+.ambiente .num, .percorso .num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 3.2rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #8a857a; /* come .step .num: 3.6:1 su bianco, testo grande */
+  display: block;
+}
+
+.ambiente h2 {
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 0.7rem 0 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ambiente p { color: var(--muted); max-width: 40ch; }
+
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.duo figure { margin: 0; overflow: hidden; background: var(--cream); }
+.duo figure:nth-child(2) { margin-top: clamp(1.6rem, 4vw, 3rem); }
+.duo a { display: block; cursor: zoom-in; }
+.duo picture { display: block; }
+
+.duo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.duo figure:hover img { transform: scale(1.045); }
+
+.center-row { text-align: center; margin-top: clamp(2.5rem, 6vw, 4rem); }
+
+/* ------------------------------------------------ Il metodo: percorso numerato */
+
+.percorso { list-style: none; border-top: 1px solid var(--line); }
+
+.percorso li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 17rem) minmax(0, 1fr);
+  column-gap: clamp(1.2rem, 4vw, 3rem);
+  align-items: baseline;
+  padding: clamp(1.5rem, 3.4vw, 2.3rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.percorso h2, .percorso h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.percorso p { color: var(--muted); font-size: 0.95rem; max-width: 54ch; }
+
+.quote-large {
+  margin-top: 0;
+  max-width: 26em;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  line-height: 1.45;
+  color: var(--charcoal);
+}
+
 /* ------------------------------------------------ Ingrandimento foto (galleria) */
 
 html:has(.lightbox[open]) { overflow: hidden; }
@@ -785,6 +874,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 .mt-s { margin-top: 0.7rem; }
 .mt-m { margin-top: 1.2rem; }
+.mt-l { margin-top: 1.8rem; }
 .mb-m { margin-bottom: 1.5rem; }
 .mb-l { margin-bottom: 2.5rem; }
 .align-start { align-items: start; }
@@ -822,9 +912,14 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .site-footer .cols { grid-template-columns: 1fr 1fr; }
   .gallery figure:last-child { grid-column: span 2; }
   .gallery figure:last-child .ph { aspect-ratio: 4 / 3; }
+  .ambiente, .ambiente:nth-child(even) { grid-template-columns: 1fr; gap: 1.8rem; }
+  .ambiente:nth-child(even) .ambiente-text { order: 0; }
+  .percorso li { grid-template-columns: 4rem minmax(0, 1fr); }
+  .percorso p { grid-column: 2; margin-top: 0.5rem; }
+  .ambiente .num, .percorso .num { font-size: 2.5rem; }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 980px) {
   .nav-toggle { display: block; }
 
   .main-nav {
